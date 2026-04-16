@@ -49,11 +49,11 @@ if(OM_OMEDIT_INSTALL_RUNTIME_DLLS AND MINGW)
   # TODO: This is stupid, but I can't get install with RUNTIME_DEPENDENCIES to run.
   # It needs to link to libs that are installed to ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR},
   # but if I add that to DIRECTORIES it will throw errors on the second run.
-  set(OMPLOT_LIB_DIR ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}OMPlot/OMPlot/OMPlotGUI ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}OMPlot/qwt/src)
-  set(OMSIMULATOR_LIB_DIR ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}OMSimulator/src/OMSimulatorLib)
-  set(OMCOMPILER_LIB_DIR ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}OMCompiler/Compiler/bin)
-  set(SIMULATION_RUNTIME_LIB_DIR ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}OMCompiler/SimulationRuntime/c)
-  set(GC_RUNTIME_LIB_DIR ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}OMCompiler/3rdParty/gc)
+  set(OMPLOT_LIB_DIR ${CMAKE_BINARY_DIR}/OMPlot/OMPlot/OMPlotGUI ${CMAKE_BINARY_DIR}/OMPlot/qwt/src)
+  set(OMSIMULATOR_LIB_DIR ${CMAKE_BINARY_DIR}/OMSimulator/src/OMSimulatorLib)
+  set(OMCOMPILER_LIB_DIR ${CMAKE_BINARY_DIR}/OMCompiler/Compiler/bin)
+  set(SIMULATION_RUNTIME_LIB_DIR ${CMAKE_BINARY_DIR}/OMCompiler/SimulationRuntime/c)
+  set(GC_RUNTIME_LIB_DIR ${CMAKE_BINARY_DIR}/OMCompiler/3rdParty/gc)
   set(RUNTIME_LIB_DIRS ${OMPLOT_LIB_DIR} ${OMSIMULATOR_LIB_DIR} ${OMCOMPILER_LIB_DIR} ${SIMULATION_RUNTIME_LIB_DIR} ${GC_RUNTIME_LIB_DIR})
   message(STATUS "install will search for OMEdit runtime dependencies in ${RUNTIME_LIB_DIRS}")
 
